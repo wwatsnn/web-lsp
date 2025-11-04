@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LSP P1 SMKN 9 Semarang</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #0077be, #74c0fc);
+      color: black;
+    }
+
+    /* === HEADER === */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      z-index: 1000;
+      padding: 10px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(6px);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-area img {
+      width: 45px;
+      height: 45px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 25px;
+    }
+    nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: 600;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: red;
+      transition: width 0.3s;
+    }
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+    .login-button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .login-button:hover {
+      background: darkred;
+      transform: scale(1.05);
+    }
+
+    /* === SECTIONS === */
+    section {
+      min-height: 100vh;
+      padding: 120px 40px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      animation: fadeIn 1.5s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === BERANDA === */
+    #beranda {
+      flex-direction: row;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      color: black;
+      text-align: left;
+    }
+    .hero-text {
+      max-width: 600px;
+      text-align: left;
+    }
+    .hero-text h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    .hero-text p {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .detail-button {
+      background: red;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .detail-button:hover {
+      background: darkred;
+      transform: translateY(-3px);
+    }
+    .logo {
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .logo img {
+      max-width: 550px;
+      transition: transform 0.3s ease;
+    }
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+
+    /* === PENGISIAN === */
+    #pengisian h2 {
+      margin-bottom: 40px;
+      color: black;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 20px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+    }
+    .card img {
+      width: 50px;
+      margin-bottom: 15px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      filter: brightness(0) saturate(100%) invert(19%) sepia(99%) saturate(7490%) hue-rotate(357deg) brightness(100%) contrast(109%);
+    }
+    .card h3 {
+      color: black;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: black;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: red;
+      font-weight: bold;
+    }
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    /* === TUTORIAL === */
+    #tutorial h2 {
+      margin-bottom: 25px;
+    }
+    #tutorial iframe {
+      width: 90%;
+      max-width: 600px;
+      height: 350px;
+      border-radius: 10px;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* === TENTANG === */
+    #tentang {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+    #tentang .text {
+      max-width: 600px;
+    }
+    #tentang .text h2 {
+      margin-bottom: 10px;
+    }
+    #tentang .logo img {
+      max-width: 200px;
+    }
+
+    /* === FOOTER === */
+    footer {
+  text-align: center;
+  padding: 20px;
+  background: black;
+  color: white;
+  font-size: 14px;
+}
+footer a {
+  color: #ff4d4d;
+  text-decoration: none;
+  font-weight: bold;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+    @media (max-width: 768px) {
+      #tentang, #beranda {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-area">
+      <img src="unnamed-removebg-preview.png" alt="Logo BNSP">
+      <strong>LSP P1 SMKN 9 SEMARANG</strong>
+    </div>
+    <nav>
+      <a href="#beranda" class="active">Beranda</a>
+      <a href="#pengisian">Pengisian</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#tentang">Tentang Kami</a>
+      <button class="login-button">Masuk</button>
+    </nav>
+  </header>
+
+  <!-- BERANDA -->
+  <section id="beranda">
+    <div class="hero-text">
+      <h2>Cara <span style="color:red">Pengisian</span> APL 01 & 02<br>LSP P1 SMK Negeri 9 Semarang</h2>
+      <p>Form APL 01 adalah Formulir Biodata calon peserta uji kompetensi.<br>
+      Form APL 02 adalah Formulir Skema yang dipilih dan asesmen mandiri untuk peserta uji kompetensi.</p>
+      <button class="detail-button">DETAIL</button>
+    </div>
+    <div class="logo">
+      <img src="download.png" alt="Logo BNSP">
+    </div>
+  </section>
+
+  <!-- PENGISIAN -->
+<section id="pengisian">
+  <h2>Pengisian Form APL 01 & 02</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://img.icons8.com/ios-filled/50/calculator.png" alt="Icon Akuntansi"/>
+      <h3>Akuntansi Keuangan Lembaga</h3>
+      <p>Form untuk Pengisian APL 01 & 02 Kompetensi Jurusan Akuntansi Keuangan Lembaga</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfO-3TvYPZ52flZj7mdBfulW_-ICw6bGL-P344B0LjUgX2VRQ/viewform" target="_blank">Daftar</a>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/ios-filled/50/checked--v1.png" alt="Icon Pemasaran"/>
+      <h3>Pemasaran</h3>
+      <p>Form untuk Pengisian APL 01 & 02 Kompetensi Jurusan Pemasaran / Bisnis Daring</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdNfe7Y2J8SH2WQ3XHSzCUjR8IBY4DemDvco-U9s9kcqN0U2g/viewform?usp=send_form" target="_blank">Daftar</a>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/ios-filled/50/documents.png" alt="Icon MPLB"/>
+      <h3>Manajemen Perkantoran L.B.</h3>
+      <p>Form untuk Pengisian APL 01 & 02 Kompetensi Jurusan Manajemen Perkantoran dan Layanan Bisnis</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeY_syKArCE4BTEDn97ddP4i1kX2OvPfkX8iT6AM3MGzlK2Ig/viewform?usp=send_form" target="_blank">Daftar</a>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/ios-filled/50/code.png" alt="Icon PPLG"/>
+      <h3>Pengem. Perangkat Lunak Gim</h3>
+      <p>Form untuk Pengisian APL 01 & 02 Kompetensi Jurusan Pengembangan Perangkat Lunak dan Gim</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6ic-lvnXxd51UwCRyrR1sO-zrN9qQGrAK8J9IaU3OYc8DHQ/viewform?usp=send_form" target="_blank">Daftar</a>
+    </div>
+  </div>
+</section>
+
+  <!-- TUTORIAL -->
+  <section id="tutorial">
+    <h2>Tutorial Pengisian APL 01 & 02</h2>
+    <iframe src="https://www.youtube.com/embed/QfjmkAB8qgM?si=mM5GrW8g24nukisH" allowfullscreen></iframe>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang">
+    <div class="text">
+      <h2>Tentang Kami</h2>
+      <p>LSP P1 SMK 9 Semarang adalah Lembaga Sertifikasi Profesi (LSP) yang berada di SMK Negeri 9 Semarang. LSP P1 ini berfungsi untuk melakukan sertifikasi kompetensi bagi peserta didik SMK, khususnya dalam bidang 4 keahlian yaitu AKL, BDP, PPLG, dan MPLB. Sertifikasi ini bertujuan untuk memastikan bahwa lulusan SMK memiliki keterampilan dan kompetensi yang sesuai dengan standar industri dan kebutuhan pasar kerja.</p>
+    </div>
+    <div class="logo">
+      <img src="unnamed-removebg-preview.png" alt="Logo SMKN 9">
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="https://smknegeri9semarang.sch.id">SMK NEGERI 9 SEMARANG</a> © 2024 | LSP P1 SMK Negeri 9 Semarang</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(a => {
+        a.classList.remove("active");
+        if (a.getAttribute("href") === "#" + current) {
+          a.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
